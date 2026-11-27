@@ -66,3 +66,8 @@
 .controller-account #main #content:after { background-size: 96px 96px; }
 ::selection { background: #f6d9d0; color: #1e222b; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid #e9c46a; outline-offset: 2px; }
+
+/* the agile board (Agile PRO): white cards on the paper ground, a terracotta hover; a colour chosen per card (bk-*)
+   and the closed column keep the plugin's own */
+.issues-board .issue-card:not([class*="bk-"]) { background-color: #ffffff; border-color: #e6ddd0; }
+.issues-board .issue-card:not([class*="bk-"]):hover { border-color: #b4462c; }
