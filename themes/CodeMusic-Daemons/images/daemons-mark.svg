@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- DRAFT (T-660): the two editions as one mark: CONTENT's terracotta and CONTEXT's sage, split on the diagonal -->
+  <defs><clipPath id="r"><rect x="4" y="4" width="92" height="92" rx="18"/></clipPath></defs>
+  <g clip-path="url(#r)">
+    <rect x="0" y="0" width="100" height="100" fill="#3f7359"/>
+    <path d="M0 0 H100 L0 100 Z" fill="#b4462c"/>
+    <path d="M30 26 H50 C68 26 76 38 76 50 C76 62 68 74 50 74 H30 Z" fill="none" stroke="#fdf8f1" stroke-width="9" stroke-linejoin="round"/>
+    <rect x="46" y="44" width="6" height="6" fill="#e9c46a"/>
+  </g>
+</svg>

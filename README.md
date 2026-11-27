@@ -13,7 +13,7 @@ kept small and noted.
 
 ```
 plugins/   one folder per Redmine plugin (redmine_<name>), each with its own init.rb
-themes/    one folder per theme
+themes/    one folder per theme; CodeMusic-Daemons/build.sh lays ours over RE-classic-r6
 ```
 
 ## Planned

@@ -1,0 +1,68 @@
+
+/* ===================================================================================================================
+   CODEMUSIC DAEMONS -- DRAFT (T-660, 2026-11-27). Laid over RE-classic-r6 by build.sh; RE-classic itself is
+   redmine-evolution.com's and is never committed here. Everything below only re-points RE-classic's own variables,
+   plus a few rules of ours. CONTENT is terracotta, CONTEXT is sage, the gold is the accent between them.
+   =================================================================================================================== */
+:root {
+  --ff: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --logo: url("../images/daemons-mark.svg");
+  --logos: url("../images/daemons-mark.svg");
+  --main-background: url("../images/login-bg.svg");
+  --spin: url("../images/daemons-spinner.svg");
+
+  /* the main colour: CONTENT's terracotta, deep enough to carry white text */
+  --c-blue: #b4462c;
+  --c-darck-blue: #8f3620;
+  --c-blue-light: #fbede8;
+  --cmc: #b4462c;
+  --cmca: #b4462c;
+  --bgboa: #f6d9d0;
+  --icon-bg: #f6d9d0;
+  --ahbg: #fbede8;
+  --ibg: #f1cfc4;
+  --ibgh: #f1cfc4;
+  --ibga: #f1cfc4;
+  --ibgbgo: #f1cfc4;
+  --ibgbgoh: #f1cfc4;
+  --ibgbgoa: #f1cfc4;
+  --table-bg-hover: #f6e1d9;
+  --select-bg-redmineup: #b4462c;
+  --bish: 0 10px 10px rgba(180, 70, 44, 0.35);
+
+  /* CONTEXT's sage for success and done */
+  --c-green: #5e9a7c;
+  --c-green-dark: #3f7359;
+  --c-green-super-light: #dcebe2;
+
+  /* the gold, for warnings and the star */
+  --c-yellow: #e9c46a;
+  --c-yellow-light: #f8ecc9;
+  --c-orange: #d98a2b;
+  --c-purple: #8a5a9e;
+  --c-purple-dark: #6b4380;
+
+  /* ink and paper: EUDAIMONIA's dark for text and the side menu, a warm paper for the ground */
+  --c-dark: #1e222b;
+  --icon-grey: #5b606c;
+  --bgb: #f7f3ec;
+  --bgbo: #f7f3ec;
+  --bgoi: #f7f3ec;
+  --lbg: #f7f3ec;
+  --sidebar-main_color: #171a21;
+  --sidebar-main_color_text: #e8e6e3;
+  --sidebar-main_color_hover: #b4462c;
+  --sidebar-main_color_text_hover: #ffffff;
+
+  /* the flyout menus: one family, not five unrelated blues */
+  --flyout_menu_title_bg: #8f3620;
+  --flyout_menu_admin_menu_bg: #3f7359;
+  --flyout_menu_general-menu_bg: #b4462c;
+  --flyout_menu_profile-menu_bg: #5e9a7c;
+  --flyout_menu_watchers-menu_bg: #5e9a7c;
+}
+
+/* the sign-in page: the mark sits on the dark ground */
+.controller-account #main #content:after { background-size: 96px 96px; }
+::selection { background: #f6d9d0; color: #1e222b; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid #e9c46a; outline-offset: 2px; }

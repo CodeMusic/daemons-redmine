@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- DRAFT (T-660): a quiet tiled ground for the sign-in page -->
+  <rect width="64" height="64" fill="#171a21"/>
+  <rect x="8" y="8" width="2" height="2" fill="#b4462c" opacity=".55"/>
+  <rect x="40" y="40" width="2" height="2" fill="#5e9a7c" opacity=".55"/>
+  <rect x="40" y="8" width="1" height="1" fill="#e9c46a" opacity=".4"/>
+</svg>
