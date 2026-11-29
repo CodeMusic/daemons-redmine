@@ -1,8 +1,9 @@
 # daemons-redmine
 
-The plugins and themes that turn [CodeMusic/redmine](https://github.com/CodeMusic/redmine), a fork of
-[Redmine](https://github.com/redmine/redmine) kept close to upstream, into an abstract management system with daemon
-copilots. A project can be a software project, a life, a weight goal, shows to watch or recipes. Each one gets its own
+The plugins and themes of **CodeMusic Daemons**: [CodeMusic/redmine](https://github.com/CodeMusic/redmine), a fork of
+[Redmine](https://github.com/redmine/redmine) kept close to upstream. They turn it into an abstract management system
+with daemon copilots, where a project is a quest, its tickets are challenges, a challenge is broken into milestones and
+a milestone into steps. A project can be a software project, a life, a weight goal, shows to watch or recipes. Each one gets its own
 dashboards and front ends, with n8n behind them.
 
 **Plugins first.** Our features live here as Redmine plugins and themes, so the fork can keep taking Redmine's own
@@ -15,6 +16,12 @@ kept small and noted.
 plugins/   one folder per Redmine plugin (redmine_<name>), each with its own init.rb
 themes/    one folder per theme; CodeMusic-Daemons/build.sh lays ours over RE-classic-r6
 ```
+
+## Built
+
+| Ticket | What |
+|---|---|
+| T-669 | THE WORDS: quest, challenge, milestone, step -- `plugins/redmine_daemons_words` (DRAFT) |
 
 ## Planned
 

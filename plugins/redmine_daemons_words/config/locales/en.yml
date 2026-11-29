@@ -1,0 +1,482 @@
+# THE WORDS of CodeMusic Daemons (T-669; DRAFT). Made by make_words.py from Redmine's own en.yml
+# (CodeMusic/redmine codemusic e78921db89): do not edit by hand -- change the tool's rules or its BY_HAND table and run it again.
+# Each line has Redmine's own above it.
+en:
+  activerecord:
+    errors:
+      messages:
+        # was: doesn't belong to the same project
+        not_same_project: "doesn't belong to the same quest"
+        # was: An issue cannot be linked to one of its subtasks
+        cant_link_an_issue_with_a_descendant: "A challenge cannot be linked to one of its milestones"
+        # was: cannot be earlier than %{date} because of preceding issues
+        earlier_than_minimum_start_date: "cannot be earlier than %{date} because of preceding challenges"
+        # was: An open issue cannot be attached to a closed parent task
+        open_issue_with_closed_parent: "An open challenge cannot be attached to a closed parent challenge"
+  # was: The project you're trying to access has been archived.
+  notice_not_authorized_archived_project: "The quest you're trying to access has been archived."
+  # was: Failed to save %{count} issue(s) on %{total} selected: %{ids}.
+  notice_failed_to_save_issues: "Failed to save %{count} challenge(s) on %{total} selected: %{ids}."
+  # was: Issue done ratios updated.
+  notice_issue_done_ratios_updated: "Challenge done ratios updated."
+  # was: Issue %{id} created.
+  notice_issue_successful_create: "Challenge %{id} created."
+  # was: The issue has been updated by an other user while you were editing it.
+  notice_issue_update_conflict: "The challenge has been updated by an other user while you were editing it."
+  # was: This issue cannot be closed because it has at least one open subtask.
+  notice_issue_not_closable_by_open_tasks: "This challenge cannot be closed because it has at least one open milestone."
+  # was: This issue cannot be closed because it is blocked by at least one open issue.
+  notice_issue_not_closable_by_blocking_issue: "This challenge cannot be closed because it is blocked by at least one open challenge."
+  # was: This issue cannot be reopened because its parent issue is closed.
+  notice_issue_not_reopenable_by_closed_parent_issue: "This challenge cannot be reopened because its parent challenge is closed."
+  # was: The issue was not found or does not belong to this project
+  error_issue_not_found_in_project: "The challenge was not found or does not belong to this quest"
+  # was: No tracker is associated to this project. Please check the Project settings.
+  error_no_tracker_in_project: "No tracker is associated to this quest. Please check the Quest settings."
+  # was: No default issue status is defined. Please check your configuration (Go to "Administration -> Issue statuses").
+  error_no_default_issue_status: "No default challenge status is defined. Please check your configuration (Go to \"Administration -> Challenge statuses\")."
+  # was: This tracker contains issues and cannot be deleted.<p>The following projects have issues with this tracker:<br>%{projects}</p>
+  error_can_not_delete_tracker_html: "This tracker contains challenges and cannot be deleted.<p>The following quests have challenges with this tracker:<br>%{projects}</p>"
+  # was: <p>The following projects have members with this role:<br>%{projects}</p>
+  error_can_not_remove_role_reason_members_html: "<p>The following quests have members with this role:<br>%{projects}</p>"
+  # was: An issue assigned to a closed version cannot be reopened
+  error_can_not_reopen_issue_on_closed_version: "A challenge assigned to a closed version cannot be reopened"
+  # was: This project cannot be archived
+  error_can_not_archive_project: "This quest cannot be archived"
+  # was: Issue done ratios not updated.
+  error_issue_done_ratios_not_updated: "Challenge done ratios not updated."
+  # was: Unable to delete issue status (%{value})
+  error_unable_delete_issue_status: "Unable to delete challenge status (%{value})"
+  # was: The project doesn't have any trackers for which you can create an issue
+  error_no_tracker_allowed_for_new_issue_in_project: "The quest doesn't have any trackers for which you can create a challenge"
+  # was: There are no projects with trackers for which you can create an issue
+  error_no_projects_with_tracker_allowed_for_new_issue: "There are no quests with trackers for which you can create a challenge"
+  # was: Subtask %{child} could not be moved to the new project: %{errors}
+  error_move_of_child_not_possible: "Milestone %{child} could not be moved to the new quest: %{errors}"
+  # was: Spent time cannot be reassigned to an issue that is about to be deleted
+  error_cannot_reassign_time_entries_to_an_issue_about_to_be_deleted: "Spent time cannot be reassigned to a challenge that is about to be deleted"
+  # was: Cannot log time on a closed issue
+  error_spent_on_closed_issue: "Cannot log time on a closed challenge"
+  # was: %{count} issue(s) due in the next %{days} days
+  mail_subject_reminder: "%{count} challenge(s) due in the next %{days} days"
+  # was: %{count} issue(s) that are assigned to you are due in the next %{days} days:
+  mail_body_reminder: "%{count} challenge(s) that are assigned to you are due in the next %{days} days:"
+  # was: Project %{value} could not be deleted.
+  mail_destroy_project_failed: "Quest %{value} could not be deleted."
+  # was: Project %{value} was deleted successfully.
+  mail_destroy_project_successful: "Quest %{value} was deleted successfully."
+  # was: Project %{value} and its subprojects were deleted successfully.
+  mail_destroy_project_with_subprojects_successful: "Quest %{value} and its subquests were deleted successfully."
+  # was: For all projects
+  field_is_for_all: "For all quests"
+  # was: Project
+  field_project: "Quest"
+  # was: Issue
+  field_issue: "Challenge"
+  # was: Issue closed
+  field_is_closed: "Challenge closed"
+  # was: Subproject of
+  field_parent: "Subquest of"
+  # was: Issues displayed in roadmap
+  field_is_in_roadmap: "Challenges displayed in roadmap"
+  # was: Subproject
+  field_subproject: "Subquest"
+  # was: Related issue
+  field_issue_to: "Related challenge"
+  # was: Issues can be assigned to users with this role
+  field_assignable: "Challenges can be assigned to users with this role"
+  # was: Parent task
+  field_parent_issue: "Part of"
+  # was: Parent task subject
+  field_parent_issue_subject: "Part of (subject)"
+  # was: Issues visibility
+  field_issues_visibility: "Challenges visibility"
+  # was: Number of recently used projects in jump box
+  field_recently_used_projects: "Number of recently used quests in jump box"
+  # was: Issue's history default tab
+  field_history_default_tab: "Challenge's history default tab"
+  # was: Default issue query
+  field_default_issue_query: "Default challenge query"
+  # was: Default project query
+  field_default_project_query: "Default quest query"
+  # was: Issues export limit
+  setting_issues_export_limit: "Challenges export limit"
+  # was: New projects are public by default
+  setting_default_projects_public: "New quests are public by default"
+  # was: Allow cross-project issue relations
+  setting_cross_project_issue_relations: "Allow cross-quest challenge relations"
+  # was: Allow cross-project subtasks
+  setting_cross_project_subtasks: "Allow cross-quest milestones"
+  # was: Issues list defaults
+  setting_issue_list_default_columns: "Challenges list defaults"
+  # was: Days displayed on project activity
+  setting_activity_days_default: "Days displayed on quest activity"
+  # was: Display subprojects issues on main projects by default
+  setting_display_subprojects_issues: "Show subquests' challenges on their main quest by default"
+  # was: Generate sequential project identifiers
+  setting_sequential_project_identifiers: "Generate sequential quest identifiers"
+  # was: Role given to a non-admin user who creates a project
+  setting_new_project_user_role_id: "Role given to a non-admin user who creates a quest"
+  # was: Default enabled modules for new projects
+  setting_default_projects_modules: "Default enabled modules for new quests"
+  # was: Calculate the issue done ratio with
+  setting_issue_done_ratio: "Calculate the challenge done ratio with"
+  # was: Use the issue field
+  setting_issue_done_ratio_issue_field: "Use the challenge field"
+  # was: Use the issue status
+  setting_issue_done_ratio_issue_status: "Use the challenge status"
+  # was: Allow issue assignment to groups
+  setting_issue_group_assignment: "Allow challenge assignment to groups"
+  # was: Use current date as start date for new issues
+  setting_default_issue_start_date_to_creation_date: "Use current date as start date for new challenges"
+  # was: Allow issues of all the other projects to be referenced and fixed
+  setting_commit_cross_project_ref: "Allow challenges of all the other quests to be referenced and fixed"
+  # was: Default trackers for new projects
+  setting_default_projects_tracker_ids: "Default trackers for new quests"
+  # was: Link issues on copy
+  setting_link_copied_issue: "Link challenges on copy"
+  # was: Project menu tab for creating new objects
+  setting_new_item_menu_tab: "Quest menu tab for creating new objects"
+  # was: Close duplicate issues automatically
+  setting_close_duplicate_issues: "Close duplicate challenges automatically"
+  # was: Accept time logs on closed issues
+  setting_timelog_accept_closed_issues: "Accept time logs on closed challenges"
+  # was: Show status changes in issue mail notifications subject
+  setting_show_status_changes_in_mail_subject: "Show status changes in challenge mail notifications subject"
+  # was: Projects list defaults
+  setting_project_list_defaults: "Quests list defaults"
+  # was: Related and sub issues list defaults
+  setting_related_issues_default_columns: "Related challenges and milestones list defaults"
+  # was: Create project
+  permission_add_project: "Create quest"
+  # was: Create subprojects
+  permission_add_subprojects: "Create subquests"
+  # was: Edit project
+  permission_edit_project: "Edit quest"
+  # was: Close / reopen the project
+  permission_close_project: "Close / reopen the quest"
+  # was: Delete the project
+  permission_delete_project: "Delete the quest"
+  # was: Set project public or private
+  permission_select_project_publicity: "Set quest public or private"
+  # was: Select project modules
+  permission_select_project_modules: "Select quest modules"
+  # was: Manage project activities
+  permission_manage_project_activities: "Manage quest activities"
+  # was: Manage issue categories
+  permission_manage_categories: "Manage challenge categories"
+  # was: View Issues
+  permission_view_issues: "View Challenges"
+  # was: Add issues
+  permission_add_issues: "Add challenges"
+  # was: Edit issues
+  permission_edit_issues: "Edit challenges"
+  # was: Edit own issues
+  permission_edit_own_issues: "Edit own challenges"
+  # was: Copy issues
+  permission_copy_issues: "Copy challenges"
+  # was: Manage issue relations
+  permission_manage_issue_relations: "Manage challenge relations"
+  # was: Set issues public or private
+  permission_set_issues_private: "Set challenges public or private"
+  # was: Set own issues public or private
+  permission_set_own_issues_private: "Set own challenges public or private"
+  # was: Delete issues
+  permission_delete_issues: "Delete challenges"
+  # was: Manage subtasks
+  permission_manage_subtasks: "Manage milestones"
+  # was: Manage related issues
+  permission_manage_related_issues: "Manage related challenges"
+  # was: Import issues
+  permission_import_issues: "Import challenges"
+  # was: View projects
+  permission_view_project: "View quests"
+  # was: Search projects
+  permission_search_project: "Search quests"
+  # was: View project members
+  permission_view_members: "View quest members"
+  # was: Issue tracking
+  project_module_issue_tracking: "Challenges"
+  # was: Project
+  label_project: "Quest"
+  # was: New project
+  label_project_new: "New quest"
+  # was: Projects
+  label_project_plural: "Quests"
+  label_x_projects:
+    # was: no projects
+    zero: "no quests"
+    # was: 1 project
+    one: "1 quest"
+    # was: %{count} projects
+    other: "%{count} quests"
+  # was: All Projects
+  label_project_all: "All Quests"
+  # was: Latest projects
+  label_project_latest: "Latest quests"
+  # was: Issue
+  label_issue: "Challenge"
+  # was: New issue
+  label_issue_new: "New challenge"
+  # was: Issues
+  label_issue_plural: "Challenges"
+  # was: View all issues
+  label_issue_view_all: "View all challenges"
+  # was: Issues by %{value}
+  label_issues_by: "Challenges by %{value}"
+  # was: Issue added
+  label_issue_added: "Challenge added"
+  # was: Issue updated
+  label_issue_updated: "Challenge updated"
+  # was: Issue status
+  label_issue_status: "Challenge status"
+  # was: Issue statuses
+  label_issue_status_plural: "Challenge statuses"
+  # was: Issue category
+  label_issue_category: "Challenge category"
+  # was: Issue categories
+  label_issue_category_plural: "Challenge categories"
+  # was: My projects
+  label_my_projects: "My quests"
+  # was: Reported issues
+  label_reported_issues: "Challenges I added"
+  # was: Assigned issues
+  label_assigned_issues: "Assigned challenges"
+  # was: Issues assigned to me
+  label_assigned_to_me_issues: "Challenges assigned to me"
+  # was: Updated issues
+  label_updated_issues: "Updated challenges"
+  # was: Subprojects
+  label_subproject_plural: "Subquests"
+  # was: New subproject
+  label_subproject_new: "New subquest"
+  # was: %{value} and its subprojects
+  label_and_its_subprojects: "%{value} and its subquests"
+  # was: Public projects
+  label_public_projects: "Public quests"
+  label_x_issues:
+    # was: 0 issues
+    zero: "0 challenges"
+    # was: 1 issue
+    one: "1 challenge"
+    # was: %{count} issues
+    other: "%{count} challenges"
+  # was: any issues in project
+  label_any_issues_in_project: "any challenges in quest"
+  # was: any issues not in project
+  label_any_issues_not_in_project: "any challenges not in quest"
+  # was: no issues in project
+  label_no_issues_in_project: "no challenges in quest"
+  # was: any open issues
+  label_any_open_issues: "any open challenges"
+  # was: no open issues
+  label_no_open_issues: "no open challenges"
+  # was: No issues for this version
+  label_roadmap_no_issues: "No challenges for this version"
+  # was: Issue tracking
+  label_issue_tracking: "Challenges"
+  # was: Watched issues
+  label_watched_issues: "Watched challenges"
+  # was: Related issues
+  label_related_issues: "Related challenges"
+  # was: Delete link to subtask
+  label_delete_link_to_subtask: "Delete link to milestone"
+  # was: Jump to a project...
+  label_jump_to_a_project: "Jump to a quest..."
+  # was: Bulk edit selected issues
+  label_bulk_edit_selected_issues: "Bulk edit selected challenges"
+  # was: For any event on all my projects
+  label_user_mail_option_all: "For any event on all my quests"
+  # was: For any event on the selected projects only...
+  label_user_mail_option_selected: "For any event on the selected quests only..."
+  # was: Also notify me about issues with a priority of <em>%{prio}</em> or higher
+  label_user_mail_notify_about_high_priority_issues_html: "Also notify me about challenges with a priority of <em>%{prio}</em> or higher"
+  # was: Issues I created
+  label_auto_watch_on_issue_created: "Challenges I created"
+  # was: Issues I contributed to
+  label_auto_watch_on_issue_contributed_to: "Challenges I contributed to"
+  # was: With subprojects
+  label_version_sharing_descendants: "With subquests"
+  # was: With project hierarchy
+  label_version_sharing_hierarchy: "With quest hierarchy"
+  # was: With project tree
+  label_version_sharing_tree: "With quest tree"
+  # was: With all projects
+  label_version_sharing_system: "With all quests"
+  # was: Update issue done ratios
+  label_update_issue_done_ratios: "Update challenge done ratios"
+  # was: Subtask
+  label_subtask: "Milestone"
+  # was: Subtasks
+  label_subtask_plural: "Milestones"
+  # was: Send email notifications during the project copy
+  label_project_copy_notifications: "Send email notifications during the quest copy"
+  # was: All issues
+  label_issues_visibility_all: "All challenges"
+  # was: All non private issues
+  label_issues_visibility_public: "All non private challenges"
+  # was: Issues created by or assigned to the user
+  label_issues_visibility_own: "Challenges created by or assigned to the user"
+  # was: Copy subtasks
+  label_copy_subtasks: "Copy milestones"
+  # was: Project's %{name}
+  label_attribute_of_project: "Quest's %{name}"
+  # was: Issue's %{name}
+  label_attribute_of_issue: "Challenge's %{name}"
+  # was: With subprojects
+  label_cross_project_descendants: "With subquests"
+  # was: With project tree
+  label_cross_project_tree: "With quest tree"
+  # was: With project hierarchy
+  label_cross_project_hierarchy: "With quest hierarchy"
+  # was: With all projects
+  label_cross_project_system: "With all quests"
+  # was: Add projects
+  label_add_projects: "Add quests"
+  # was: Members of visible projects
+  label_users_visibility_members_of_visible_projects: "Members of visible quests"
+  # was: Link copied issue
+  label_link_copied_issue: "Link copied challenge"
+  # was: Open issues only
+  label_search_open_issues_only: "Open challenges only"
+  # was: Parent tasks attributes
+  label_parent_task_attributes: "A challenge's own dates and progress"
+  # was: Calculated from subtasks
+  label_parent_task_attributes_derived: "Worked out from its milestones"
+  # was: Independent of subtasks
+  label_parent_task_attributes_independent: "Set by hand, whatever its milestones say"
+  # was: Import issues
+  label_import_issues: "Import challenges"
+  # was: Display the "New issue" tab
+  label_new_project_issue_tab_enabled: "Display the \"New challenge\" tab"
+  label_default_queries:
+    # was: For all projects
+    for_all_projects: "For all quests"
+    # was: For current project
+    for_current_project: "For current quest"
+  # was: Inherited from parent project
+  label_inherited_from_parent_project: "Inherited from parent quest"
+  # was: Issue statuses description
+  label_issue_statuses_description: "Challenge statuses description"
+  # was: View all issue statuses description
+  label_open_issue_statuses_description: "View all challenge statuses description"
+  # was: Add subtask
+  button_add_subtask: "Add milestone"
+  # was: Apply issues filter
+  button_apply_issues_filter: "Apply challenges filter"
+  # was: Are you sure you want to delete this project and related data?
+  text_project_destroy_confirmation: "Are you sure you want to delete this quest and related data?"
+  # was: Are you sure you want to delete the selected projects and related data?
+  text_projects_bulk_destroy_confirmation: "Are you sure you want to delete the selected quests and related data?"
+  # was: You are about to permanently delete the following projects, including possible subprojects and any related data. / Please review the information below and confirm that this is indeed what you want to do. / This action cannot be undone.
+  text_projects_bulk_destroy_head: "You are about to permanently delete the following quests, including possible subquests and any related data.\nPlease review the information below and confirm that this is indeed what you want to do.\nThis action cannot be undone.\n"
+  # was: Its subproject(s): %{value} will be also deleted.
+  text_subprojects_destroy_warning: "Its subquest(s): %{value} will be also deleted."
+  # was: including its subproject(s): %{value}
+  text_subprojects_bulk_destroy: "including its subquest(s): %{value}"
+  # was: Are you sure you want to close the '%{value}' project to make it read-only?
+  text_project_close_confirmation: "Are you sure you want to close the '%{value}' quest to make it read-only?"
+  # was: Are you sure you want to reopen the '%{value}' project?
+  text_project_reopen_confirmation: "Are you sure you want to reopen the '%{value}' quest?"
+  # was: Are you sure you want to archive the '%{value}' project?
+  text_project_archive_confirmation: "Are you sure you want to archive the '%{value}' quest?"
+  # was: issue beginning this day
+  text_tip_issue_begin_day: "challenge beginning this day"
+  # was: issue ending this day
+  text_tip_issue_end_day: "challenge ending this day"
+  # was: issue beginning and ending this day
+  text_tip_issue_begin_end_day: "challenge beginning and ending this day"
+  # was: Referencing and fixing issues in commit messages
+  text_issues_ref_in_commit_messages: "Referencing and fixing challenges in commit messages"
+  # was: Issue %{id} has been reported by %{author}.
+  text_issue_added: "Challenge %{id} has been added by %{author}."
+  # was: Issue %{id} has been updated by %{author}.
+  text_issue_updated: "Challenge %{id} has been updated by %{author}."
+  # was: Some issues (%{count}) are assigned to this category. What do you want to do?
+  text_issue_category_destroy_question: "Some challenges (%{count}) are assigned to this category. What do you want to do?"
+  # was: Reassign issues to this category
+  text_issue_category_reassign_to: "Reassign challenges to this category"
+  # was: For unselected projects, you will only receive notifications about things you watch or you're involved in (eg. issues you're the author or assignee).
+  text_user_mail_option: "For unselected quests, you will only receive notifications about things you watch or you're involved in (eg. challenges you're the author or assignee)."
+  # was: Roles, trackers, issue statuses and workflow have not been configured yet. / It is highly recommended to load the default configuration. You will be able to modify it once loaded.
+  text_no_configuration_data: "Roles, trackers, challenge statuses and workflow have not been configured yet.\nIt is highly recommended to load the default configuration. You will be able to modify it once loaded."
+  # was: Are you sure you want to delete the selected issue(s)?
+  text_issues_destroy_confirmation: "Are you sure you want to delete the selected challenge(s)?"
+  # was: This will also delete %{count} subtask(s).
+  text_issues_destroy_descendants_confirmation: "This will also delete %{count} milestone(s)."
+  # was: Select modules to enable for this project:
+  text_select_project_modules: "Select modules to enable for this quest:"
+  # was: %{hours} hours were reported on the issues you are about to delete. What do you want to do?
+  text_destroy_time_entries_question: "%{hours} hours were reported on the challenges you are about to delete. What do you want to do?"
+  # was: Assign reported hours to the project
+  text_assign_time_entries_to_project: "Assign reported hours to the quest"
+  # was: Reassign reported hours to this issue:
+  text_reassign_time_entries: "Reassign reported hours to this challenge:"
+  # was: You are about to remove some or all of your permissions and may no longer be able to edit this project after that. / Are you sure you want to continue?
+  text_own_membership_delete_confirmation: "You are about to remove some or all of your permissions and may no longer be able to edit this quest after that.\nAre you sure you want to continue?"
+  # was: This project is closed and read-only.
+  text_project_closed: "This quest is closed and read-only."
+  # was: Select issue status
+  text_select_apply_issue_status: "Select challenge status"
+  # was: Select the scopes this application may request. The application will not be allowed to do more than what is selected here. It will also always be limited by the roles and project memberships of the user who authorized it.
+  text_oauth_info_scopes: "Select the scopes this application may request. The application will not be allowed to do more than what is selected here. It will also always be limited by the roles and quest memberships of the user who authorized it."
+  # was: Issue priorities
+  enumeration_issue_priorities: "Challenge priorities"
+  # was: Projects
+  description_choose_project: "Quests"
+  # was: Choose issue category
+  description_issue_category_reassign: "Choose challenge category"
+  # was: When not requiring authentication, public projects and their contents are openly available on the network. You can <a href="%{anonymous_role_path}">edit the applicable permissions</a>.
+  text_login_required_html: "When not requiring authentication, public quests and their contents are openly available on the network. You can <a href=\"%{anonymous_role_path}\">edit the applicable permissions</a>."
+  # was: No, allow anonymous access to public projects
+  label_login_required_no: "No, allow anonymous access to public quests"
+  # was: Public projects and their contents are available to all logged-in users.
+  text_project_is_public_non_member: "Public quests and their contents are available to all logged-in users."
+  # was: Public projects and their contents are openly available on the network.
+  text_project_is_public_anonymous: "Public quests and their contents are openly available on the network."
+  # was: To confirm, please enter the project's identifier (%{identifier}) below.
+  text_project_destroy_enter_identifier: "To confirm, please enter the quest's identifier (%{identifier}) below."
+  # Other plugins' keys (the checklist, the agile board), each with a line of our own.
+  label_checklist: "Steps"
+  label_checklist_plural: "Steps"
+  field_checklist: "Steps"
+  label_checklist_item: "Step"
+  label_checklist_section: "Section of steps"
+  label_checklist_updated: "Step changed"
+  label_checklist_status: "Step status"
+  label_checklist_save_log: "Save changes to the challenge's history"
+  label_checklist_done_ratio: "Set the challenge's percent done"
+  label_checklists_must_be_completed: "Every step must be done before a challenge can be closed"
+  label_checklist_block_issue_closing: "Block closing the challenge"
+  label_checklist_template: "Set of steps"
+  label_checklist_templates: "Sets of steps"
+  label_checklist_new_checklist_template: "New set of steps"
+  permission_view_checklists: "See the steps"
+  permission_done_checklists: "Tick a step"
+  permission_edit_checklists: "Change the steps"
+  label_cf_checklist_non_unique_subject_error: "No two steps can be the same"
+  label_cf_checklist_blank_subject_error: "A step cannot be blank"
+  label_agile_board_more_issues: "More challenges"
+  error_agile_status_transition: "Can't change the challenge's status"
+  error_agile_version_transition: "Can't change the challenge's version"
+  label_agile_issue_id: "Challenge ID"
+  label_agile_charts_issues_burndown: "Challenges burndown"
+  label_agile_charts_burnup: "Challenges burnup"
+  label_agile_charts_number_of_issues: "Number of challenges"
+  label_agile_charts_average_number_of_issues: "Average number of challenges"
+  label_agile_time_reports_items_limit: "Most challenges in a chart made from time entries"
+  label_agile_issue_priority_colors: "Challenge priority colors"
+  label_agile_coloured_issue_cards: "Coloured challenge cards"
+  label_agile_no_version_issues: "Challenges without version"
+  label_agile_no_sprint_issues: "Challenges without sprint"
+  label_agile_minimize_closed: "Minimize closed challenges"
+  label_agile_hide_closed_issues_data: "Hide closed challenges' data"
+  label_agile_sub_issues: "Milestones"
+  label_agile_has_sub_issues: "Has milestones"
+  label_agile_add_new_issue: "+ ADD NEW CHALLENGE"
+  label_agile_edit_issue: "Edit challenge"
+  label_agile_board_search_backlog_issues: "Search backlog challenges"
+  label_agile_sprint_errors_open_issues: "A sprint with open challenges cannot be closed"
+  label_agile_sprint_sharing_hierarchy: "With quest hierarchy"
+  label_agile_sprint_sharing_tree: "With quest tree"
+  label_agile_sprint_sharing_system: "With all quests"

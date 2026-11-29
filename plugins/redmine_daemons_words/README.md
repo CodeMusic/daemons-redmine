@@ -1,0 +1,43 @@
+# redmine_daemons_words -- THE WORDS (T-669, DRAFT)
+
+What CodeMusic Daemons calls things, laid over Redmine's own words.
+
+| Redmine says | We say | What it is |
+|---|---|---|
+| project | **quest** | the whole of something you are after |
+| issue | **challenge** | one thing inside a quest ("New issue" is "New challenge") |
+| subtask | **milestone** | how a challenge is broken down |
+| checklist item | **step** | a couple of easy things to do to reach a milestone |
+
+A version keeps its name in this pass. So do the kinds of ticket (trackers): those are data, not words.
+
+## What changes and what does not
+
+Only what a person reads: menus, buttons, headings, messages, emails. No address (`/issues/12` stays), no API name
+(`issue`, `project_id`), no permission's own name, no table. Every tool that talks to Redmine goes on working.
+
+English only (`en` and `en-GB`). Someone whose language is another one sees Redmine's own words.
+
+## How it is made
+
+`config/locales/en.yml` and `en-GB.yml` are written by `make_words.py` from the fork's own text, with each
+line's original above it. Do not edit them by hand: change the tool's rule or its `BY_HAND` table, then
+
+```sh
+python3 make_words.py --redmine ~/Projects/redmine            # report; writes nothing
+python3 make_words.py --redmine ~/Projects/redmine --list     # every line, before and after
+python3 make_words.py --redmine ~/Projects/redmine --write
+```
+
+Run it after every merge of Redmine into the fork; a line Redmine added or changed shows in the report.
+
+The checklist and the agile board are other people's plugins. Their keys are named in `BY_HAND`, each with a line
+of our own; none of their text is copied here.
+
+## Install, and take out
+
+Copy this folder into Redmine's `plugins/` and restart Redmine. There is nothing to migrate.
+To take it out, remove the folder and restart: Redmine's own words are back.
+
+Its folder name must keep sorting after `redmine_agile` and `redmine_checklists`: the last plugin to give a line
+its words wins.
