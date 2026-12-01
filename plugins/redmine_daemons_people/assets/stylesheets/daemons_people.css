@@ -1,0 +1,40 @@
+/* CodeMusic Daemons: people (T-671, DRAFT) */
+
+/* a user's picture, wherever Redmine draws one */
+img.daemons-face { border-radius: 20%; object-fit: cover; vertical-align: middle; }
+img.daemons-face-daemon { image-rendering: pixelated; background: #efece2; }
+
+/* the picker on a user's form */
+.daemons-people { margin: 0.6em 0 1em; }
+.daemons-people .dp-box { border: 1px solid #ccc; border-radius: 4px; padding: 0.6em 0.9em 0.8em; margin: 0; }
+.daemons-people legend { font-weight: bold; padding: 0 0.4em; }
+/* the theme shows a file input and anything else it styles even when it is hidden; here hidden means hidden */
+.daemons-people [hidden] { display: none !important; }
+.daemons-people h4 { border: 0; margin: 0.9em 0 0.3em; }
+.dp-hint, .dp-note, .dp-status, .dp-buttons { margin: 0.45em 0; }
+
+.dp-now { display: flex; align-items: center; gap: 0.8em; }
+.dp-now .dp-name { display: block; }
+.dp-now .dp-shown { color: #666; font-size: 0.9em; }
+.dp-face { width: 64px; height: 64px; border-radius: 12%; background: #efece2; object-fit: cover; }
+.dp-face.dp-sprite { image-rendering: pixelated; }
+.dp-face.dp-empty { visibility: hidden; }
+
+.dp-find { width: 16em; max-width: 100%; margin: 0.2em 0 0.5em; }
+.dp-groups { max-height: 24em; overflow: auto; border: 1px solid #ddd; border-radius: 4px; padding: 0.3em 0.6em 0.6em; background: #fff; }
+.dp-type { display: table; margin: 0.8em 0 0.35em; padding: 0.15em 0.7em; border-radius: 3px; color: #fff;
+  font-size: 0.8em; font-weight: bold; letter-spacing: 0.06em; }
+.dp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 4px; }
+.dp-daemon { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 2px; cursor: pointer;
+  border: 1px solid transparent; border-radius: 6px; background: none; font-size: 0.72em; line-height: 1.15;
+  overflow-wrap: anywhere; color: inherit; }
+.dp-daemon img { width: 48px; height: 48px; image-rendering: pixelated; }
+.dp-daemon:hover, .dp-daemon:focus-visible { border-color: #888; background: #f4f4f4; }
+.dp-daemon[aria-pressed="true"] { border-color: #2a7d4f; background: #e4f5ea; font-weight: bold; }
+.dp-none { display: block; margin: 0.5em 0 0.2em; }
+
+.dp-buttons button { margin-right: 0.5em; }
+.dp-camera video { display: block; width: 256px; height: 256px; object-fit: cover; background: #000; border-radius: 6px; }
+.dp-note { color: #666; font-size: 0.9em; }
+.dp-status { min-height: 1.2em; }
+.dp-status.dp-bad { color: #b00020; }

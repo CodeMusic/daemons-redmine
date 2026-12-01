@@ -1,0 +1,23 @@
+<%# CodeMusic Daemons: people (T-671). On a user's form: its picture -- a daemon picked from pictures, or a picture of
+    its own. The page is built by assets/javascripts/daemons_people.js from what is handed over here; without it the
+    Daemon field's own list of names is still there and still works. %>
+<%
+  person = user
+  field = UserCustomField.find_by(name: DaemonsPeople::DAEMON_FIELD)
+  kept = person.persisted? ? DaemonsPeoplePicture.where(user_id: person.id).pick(:updated_on) : nil
+  may = person.persisted? && (User.current.admin? || User.current == person)
+  words = %w[picture pick find no_daemon none_yet own camera file take cancel remove own_shown kept_how save_first
+             camera_where working camera_error read_error failed].index_with { |k| l(:"text_daemons_people_#{k}") }
+%>
+<% if (field && DaemonsPeople.roster.any?) || person.persisted? %>
+  <% content_for :header_tags do %>
+    <%= javascript_include_tag('daemons_people', plugin: 'redmine_daemons_people') %>
+  <% end %>
+  <%= tag.div(id: 'daemons-people', class: 'daemons-people',
+              data: { field: (field && DaemonsPeople.roster.any? ? "user_custom_field_values_#{field.id}" : ''),
+                      roster: daemons_people_roster_path,
+                      picture: (kept ? daemons_people_picture_path(person.id, v: kept.to_i) : ''),
+                      upload: (may ? daemons_people_picture_path(person.id) : ''),
+                      saved: person.persisted?,
+                      words: words }) %>
+<% end %>
