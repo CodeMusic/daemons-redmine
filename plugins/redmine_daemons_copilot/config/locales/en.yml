@@ -1,0 +1,18 @@
+# DRAFT words (T-662)
+en:
+  project_module_copilot: "The copilot"
+  permission_talk_with_daemons: "Talk with daemons"
+  label_copilot: "Talk with a daemon"
+  label_copilot_open: "Open the copilot"
+  label_copilot_daemon: "The daemon"
+  label_copilot_by_number: "Any daemon, by its number..."
+  label_copilot_talks: "Earlier talks"
+  label_copilot_new_talk: "A new talk"
+  label_copilot_about: "About"
+  label_copilot_eudaimonia_url: "EUDAIMONIA's address"
+  text_copilot_eudaimonia_url: "Where this Redmine reaches EUDAIMONIA, which keeps the talks (from inside Docker: http://host.docker.internal:4741)."
+  text_copilot_placeholder: "Ask your daemon about this..."
+  text_copilot_thinking: "thinking..."
+  text_copilot_failed: "The daemon did not answer. Try again in a moment."
+  text_copilot_hint: "Your talks are kept for you alone. The daemon knows this page's ticket or project. DRAFT."
+  button_copilot_send: "Say"

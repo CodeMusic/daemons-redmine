@@ -1,0 +1,35 @@
+<% if @project && @project.persisted? && User.current.logged? && User.current.allowed_to?(:talk_with_daemons, @project) %>
+<%
+  issue = @issue if @issue && @issue.persisted? && @issue.project_id == @project.id
+  about = issue ? "##{issue.id} #{issue.subject}" : @project.name
+%>
+<%= stylesheet_link_tag 'copilot', plugin: 'redmine_daemons_copilot' %>
+<%= javascript_include_tag 'copilot', plugin: 'redmine_daemons_copilot' %>
+<button type="button" id="copilot-open" class="copilot-open" title="<%= l(:label_copilot_open) %>">
+  <img id="copilot-open-sprite" alt="" /><span><%= l(:label_copilot) %></span>
+</button>
+<aside id="copilot-pane" class="copilot-pane" hidden
+       data-say="<%= copilot_say_path(@project) %>" data-talks="<%= copilot_talks_path(@project) %>"
+       data-talk="<%= copilot_talk_path(@project, 'TALKID') %>" data-issue="<%= issue&.id %>"
+       data-sprite="/daemons_people/sprites/ID.png" data-roster="/daemons_people/roster"
+       data-team="<%= RedmineDaemonsCopilot::Eudaimonia.team.to_json %>"
+       data-thinking="<%= l(:text_copilot_thinking) %>" data-failed="<%= l(:text_copilot_failed) %>"
+       data-new="<%= l(:label_copilot_new_talk) %>" data-number="<%= l(:label_copilot_by_number) %>">
+  <header class="copilot-head">
+    <img id="copilot-sprite" class="copilot-sprite" alt="" />
+    <div class="copilot-who">
+      <select id="copilot-daemon" aria-label="<%= l(:label_copilot_daemon) %>"></select>
+      <input id="copilot-number" type="number" min="1" max="9999" placeholder="#" hidden />
+      <select id="copilot-talks" aria-label="<%= l(:label_copilot_talks) %>"></select>
+      <div class="copilot-about"><%= l(:label_copilot_about) %> <strong><%= about %></strong></div>
+    </div>
+    <button type="button" id="copilot-close" class="copilot-close" title="<%= l(:button_close) %>">&times;</button>
+  </header>
+  <div id="copilot-lines" class="copilot-lines" aria-live="polite"></div>
+  <form id="copilot-form" class="copilot-form">
+    <textarea id="copilot-text" rows="2" maxlength="1000" placeholder="<%= l(:text_copilot_placeholder) %>"></textarea>
+    <button type="submit" id="copilot-send"><%= l(:button_copilot_send) %></button>
+  </form>
+  <p class="copilot-hint"><%= l(:text_copilot_hint) %></p>
+</aside>
+<% end %>

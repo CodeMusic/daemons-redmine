@@ -1,0 +1,27 @@
+/* THE COPILOT (T-662): the pane at the right. Its colours are the theme's own variables where it has them. DRAFT */
+.copilot-open { position: fixed; right: 16px; bottom: 16px; z-index: 900; display: flex; align-items: center; gap: 6px;
+  padding: 6px 12px 6px 6px; border-radius: 22px; border: 1px solid var(--c-blue, #b4462c); background: #fff;
+  color: var(--c-blue, #b4462c); font-weight: 600; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+.copilot-open img { width: 32px; height: 32px; image-rendering: pixelated; }
+.copilot-pane { position: fixed; top: 0; right: 0; bottom: 0; z-index: 901; width: min(420px, 100vw); display: flex;
+  flex-direction: column; background: var(--bgb, #f7f3ec); border-left: 1px solid rgba(0,0,0,.12);
+  box-shadow: -4px 0 18px rgba(0,0,0,.12); }
+.copilot-pane[hidden], .copilot-open[hidden] { display: none; }
+body.copilot-on #wrapper, body.copilot-on #main { margin-right: min(420px, 100vw); }
+@media (max-width: 900px) { body.copilot-on #wrapper, body.copilot-on #main { margin-right: 0; } }
+.copilot-head { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border-bottom: 1px solid rgba(0,0,0,.1); }
+.copilot-sprite { width: 72px; height: 72px; image-rendering: pixelated; flex: none; }
+.copilot-who { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.copilot-who select, .copilot-who input { width: 100%; box-sizing: border-box; }
+.copilot-about { font-size: 0.85em; opacity: .8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.copilot-close { border: 0; background: none; font-size: 22px; line-height: 1; cursor: pointer; }
+.copilot-lines { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.copilot-line { max-width: 85%; padding: 7px 10px; border-radius: 14px; white-space: pre-wrap; word-wrap: break-word; }
+.copilot-you { align-self: flex-end; background: var(--c-blue, #b4462c); color: #fff; border-bottom-right-radius: 4px; }
+.copilot-daemon { align-self: flex-start; background: #fff; border: 1px solid rgba(0,0,0,.08); border-bottom-left-radius: 4px; }
+.copilot-name { font-size: .75em; font-weight: 700; color: var(--c-green-dark, #3f7359); margin-bottom: 2px; }
+.copilot-waiting .copilot-words { opacity: .6; font-style: italic; }
+.copilot-error { align-self: stretch; background: #fbede8; color: #8f3620; font-size: .9em; }
+.copilot-form { display: flex; gap: 6px; padding: 8px 10px; border-top: 1px solid rgba(0,0,0,.1); }
+.copilot-form textarea { flex: 1; resize: none; }
+.copilot-hint { margin: 0; padding: 0 10px 8px; font-size: .75em; opacity: .65; }
