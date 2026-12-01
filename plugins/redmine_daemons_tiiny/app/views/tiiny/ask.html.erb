@@ -1,0 +1,43 @@
+<%= javascript_include_tag 'tiiny', plugin: 'redmine_daemons_tiiny' %>
+<h2><%= l(:label_tiiny_ask) %></h2>
+<p class="tiiny-hint"><%= l(:text_tiiny_ask) %></p>
+<form id="tiiny-ask">
+  <p><textarea id="tiiny-question" rows="3" style="width:100%" maxlength="600"
+               placeholder="<%= l(:text_tiiny_ask_placeholder) %>"></textarea></p>
+  <p>
+    <button type="submit" id="tiiny-go"><%= l(:button_tiiny_ask) %></button>
+    <span id="tiiny-status" class="tiiny-status" data-thinking="<%= l(:text_tiiny_thinking) %>"
+          data-failed="<%= l(:text_tiiny_failed) %>"></span>
+  </p>
+</form>
+<div id="tiiny-answer" class="box tiiny-answer" style="display:none">
+  <div id="tiiny-words"></div>
+  <p class="tiiny-hint"><em id="tiiny-read"></em></p>
+</div>
+<%= javascript_tag do %>
+(function () {
+  var form = document.getElementById('tiiny-ask'), q = document.getElementById('tiiny-question'), go = document.getElementById('tiiny-go'),
+      s = document.getElementById('tiiny-status'), box = document.getElementById('tiiny-answer'),
+      words = document.getElementById('tiiny-words'), read = document.getElementById('tiiny-read');
+  var READ = <%= raw l(:text_tiiny_read, read: '%R', of: '%O', model: '%M').to_json %>;
+  var esc = function (x) { var d = document.createElement('div'); d.textContent = x; return d.innerHTML; };
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!q.value.trim()) return;
+    go.disabled = true; box.style.display = 'none'; s.textContent = s.dataset.thinking;
+    Tiiny.start(<%= raw tiiny_ask_path(@project).to_json %>, { question: q.value }, <%= raw tiiny_job_path('JOB').to_json %>, s,
+                function (err, result, links) {
+      go.disabled = false;
+      if (err) { s.textContent = err; return; }
+      s.textContent = '';
+      var a = result.answer;
+      words.innerHTML = esc(a.answer).replace(/\b([TCEB]-\d{1,5})\b/g, function (id) {
+        return links[id] ? '<a href="' + links[id] + '">' + id + '</a>' : id;
+      }).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+      read.textContent = READ.replace('%R', a.read).replace('%O', a.of).replace('%M', a.model);
+      box.style.display = '';
+    });
+  });
+})();
+<% end %>
+<% html_title l(:label_tiiny_ask) %>

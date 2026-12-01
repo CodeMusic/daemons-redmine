@@ -1,0 +1,35 @@
+<% if @issue && User.current.allowed_to?(:ask_tiiny, @issue.project) %>
+<%= javascript_include_tag 'tiiny', plugin: 'redmine_daemons_tiiny' %>
+<hr />
+<div id="tiiny-panel" class="tiiny-panel">
+  <p>
+    <strong><%= l(:label_tiiny) %></strong>
+    <button type="button" id="tiiny-flesh" class="button-small"><%= l(:button_tiiny_flesh) %></button>
+    <span id="tiiny-status" class="tiiny-status" data-thinking="<%= l(:text_tiiny_thinking) %>"
+          data-failed="<%= l(:text_tiiny_failed) %>"></span>
+  </p>
+  <%= form_tag tiiny_accept_path(@issue), id: 'tiiny-draft', style: 'display:none' do %>
+    <p class="tiiny-hint"><em><%= l(:text_tiiny_draft) %></em></p>
+    <%= text_area_tag 'note', '', rows: 16, class: 'wiki-edit', style: 'width:100%' %>
+    <p>
+      <%= submit_tag l(:button_tiiny_accept) %>
+      <button type="button" id="tiiny-dismiss"><%= l(:button_tiiny_dismiss) %></button>
+    </p>
+  <% end %>
+</div>
+<%= javascript_tag do %>
+(function () {
+  var b = document.getElementById('tiiny-flesh'), s = document.getElementById('tiiny-status'),
+      f = document.getElementById('tiiny-draft'), t = f.querySelector('textarea');
+  b.addEventListener('click', function () {
+    b.disabled = true; s.textContent = s.dataset.thinking;
+    Tiiny.start(<%= raw tiiny_flesh_path(@issue).to_json %>, {}, <%= raw tiiny_job_path('JOB').to_json %>, s, function (err, result) {
+      b.disabled = false;
+      if (err) { s.textContent = err; return; }
+      s.textContent = ''; t.value = result.draft.note; f.style.display = '';
+    });
+  });
+  document.getElementById('tiiny-dismiss').addEventListener('click', function () { f.style.display = 'none'; t.value = ''; });
+})();
+<% end %>
+<% end %>
