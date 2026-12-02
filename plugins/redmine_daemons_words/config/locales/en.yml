@@ -1,4 +1,4 @@
-# THE WORDS of CodeMusic Daemons (T-669; DRAFT). Made by make_words.py from Redmine's own en.yml
+# THE WORDS of CodeMusic Daemons (T-669, T-710; DRAFT). Made by make_words.py from Redmine's own en.yml
 # (CodeMusic/redmine codemusic e78921db89): do not edit by hand -- change the tool's rules or its BY_HAND table and run it again.
 # Each line has Redmine's own above it.
 en:
@@ -17,6 +17,8 @@ en:
   notice_not_authorized_archived_project: "The quest you're trying to access has been archived."
   # was: Failed to save %{count} issue(s) on %{total} selected: %{ids}.
   notice_failed_to_save_issues: "Failed to save %{count} challenge(s) on %{total} selected: %{ids}."
+  # was: Unable to delete version.
+  notice_unable_delete_version: "Unable to delete cycle."
   # was: Issue done ratios updated.
   notice_issue_done_ratios_updated: "Challenge done ratios updated."
   # was: Issue %{id} created.
@@ -32,25 +34,29 @@ en:
   # was: The issue was not found or does not belong to this project
   error_issue_not_found_in_project: "The challenge was not found or does not belong to this quest"
   # was: No tracker is associated to this project. Please check the Project settings.
-  error_no_tracker_in_project: "No tracker is associated to this quest. Please check the Quest settings."
+  error_no_tracker_in_project: "No kind is associated to this quest. Please check the Quest settings."
   # was: No default issue status is defined. Please check your configuration (Go to "Administration -> Issue statuses").
   error_no_default_issue_status: "No default challenge status is defined. Please check your configuration (Go to \"Administration -> Challenge statuses\")."
   # was: This tracker contains issues and cannot be deleted.<p>The following projects have issues with this tracker:<br>%{projects}</p>
-  error_can_not_delete_tracker_html: "This tracker contains challenges and cannot be deleted.<p>The following quests have challenges with this tracker:<br>%{projects}</p>"
+  error_can_not_delete_tracker_html: "This kind contains challenges and cannot be deleted.<p>The following quests have challenges with this kind:<br>%{projects}</p>"
   # was: <p>The following projects have members with this role:<br>%{projects}</p>
   error_can_not_remove_role_reason_members_html: "<p>The following quests have members with this role:<br>%{projects}</p>"
   # was: An issue assigned to a closed version cannot be reopened
-  error_can_not_reopen_issue_on_closed_version: "A challenge assigned to a closed version cannot be reopened"
+  error_can_not_reopen_issue_on_closed_version: "A challenge assigned to a closed cycle cannot be reopened"
   # was: This project cannot be archived
   error_can_not_archive_project: "This quest cannot be archived"
   # was: Issue done ratios not updated.
   error_issue_done_ratios_not_updated: "Challenge done ratios not updated."
+  # was: Please select a source tracker or role
+  error_workflow_copy_source: "Please select a source kind or role"
+  # was: Please select target tracker(s) and role(s)
+  error_workflow_copy_target: "Please select target kind(s) and role(s)"
   # was: Unable to delete issue status (%{value})
   error_unable_delete_issue_status: "Unable to delete challenge status (%{value})"
   # was: The project doesn't have any trackers for which you can create an issue
-  error_no_tracker_allowed_for_new_issue_in_project: "The quest doesn't have any trackers for which you can create a challenge"
+  error_no_tracker_allowed_for_new_issue_in_project: "The quest doesn't have any kinds for which you can create a challenge"
   # was: There are no projects with trackers for which you can create an issue
-  error_no_projects_with_tracker_allowed_for_new_issue: "There are no quests with trackers for which you can create a challenge"
+  error_no_projects_with_tracker_allowed_for_new_issue: "There are no quests with kinds for which you can create a challenge"
   # was: Subtask %{child} could not be moved to the new project: %{errors}
   error_move_of_child_not_possible: "Milestone %{child} could not be moved to the new quest: %{errors}"
   # was: Spent time cannot be reassigned to an issue that is about to be deleted
@@ -75,10 +81,16 @@ en:
   field_issue: "Challenge"
   # was: Issue closed
   field_is_closed: "Challenge closed"
+  # was: Tracker
+  field_tracker: "Kind"
+  # was: Target version
+  field_fixed_version: "Cycle"
   # was: Subproject of
   field_parent: "Subquest of"
   # was: Issues displayed in roadmap
   field_is_in_roadmap: "Challenges displayed in roadmap"
+  # was: Version
+  field_version: "Cycle"
   # was: Subproject
   field_subproject: "Subquest"
   # was: Related issue
@@ -91,6 +103,8 @@ en:
   field_parent_issue_subject: "Part of (subject)"
   # was: Issues visibility
   field_issues_visibility: "Challenges visibility"
+  # was: Default version
+  field_default_version: "Default cycle"
   # was: Number of recently used projects in jump box
   field_recently_used_projects: "Number of recently used quests in jump box"
   # was: Issue's history default tab
@@ -132,7 +146,7 @@ en:
   # was: Allow issues of all the other projects to be referenced and fixed
   setting_commit_cross_project_ref: "Allow challenges of all the other quests to be referenced and fixed"
   # was: Default trackers for new projects
-  setting_default_projects_tracker_ids: "Default trackers for new quests"
+  setting_default_projects_tracker_ids: "Default kinds for new quests"
   # was: Link issues on copy
   setting_link_copied_issue: "Link challenges on copy"
   # was: Project menu tab for creating new objects
@@ -163,6 +177,8 @@ en:
   permission_select_project_modules: "Select quest modules"
   # was: Manage project activities
   permission_manage_project_activities: "Manage quest activities"
+  # was: Manage versions
+  permission_manage_versions: "Manage cycles"
   # was: Manage issue categories
   permission_manage_categories: "Manage challenge categories"
   # was: View Issues
@@ -228,6 +244,16 @@ en:
   label_issue_added: "Challenge added"
   # was: Issue updated
   label_issue_updated: "Challenge updated"
+  # was: Target version updated
+  label_issue_fixed_version_updated: "Cycle updated"
+  # was: Tracker
+  label_tracker: "Kind"
+  # was: Trackers
+  label_tracker_plural: "Kinds"
+  # was: All trackers
+  label_tracker_all: "All kinds"
+  # was: New tracker
+  label_tracker_new: "New kind"
   # was: Issue status
   label_issue_status: "Challenge status"
   # was: Issue statuses
@@ -252,6 +278,16 @@ en:
   label_subproject_new: "New subquest"
   # was: %{value} and its subprojects
   label_and_its_subprojects: "%{value} and its subquests"
+  # was: Version
+  label_version: "Cycle"
+  # was: New version
+  label_version_new: "New cycle"
+  # was: Versions
+  label_version_plural: "Cycles"
+  # was: Versions (%{count}) and Files
+  label_version_and_files: "Cycles (%{count}) and Files"
+  # was: Close completed versions
+  label_close_versions: "Close completed cycles"
   # was: Public projects
   label_public_projects: "Public quests"
   label_x_issues:
@@ -272,7 +308,7 @@ en:
   # was: no open issues
   label_no_open_issues: "no open challenges"
   # was: No issues for this version
-  label_roadmap_no_issues: "No challenges for this version"
+  label_roadmap_no_issues: "No challenges for this cycle"
   # was: Issue tracking
   label_issue_tracking: "Challenges"
   # was: Watched issues
@@ -281,6 +317,8 @@ en:
   label_related_issues: "Related challenges"
   # was: Delete link to subtask
   label_delete_link_to_subtask: "Delete link to milestone"
+  # was: Show completed versions
+  label_show_completed_versions: "Show completed cycles"
   # was: Jump to a project...
   label_jump_to_a_project: "Jump to a quest..."
   # was: Bulk edit selected issues
@@ -305,6 +343,8 @@ en:
   label_version_sharing_system: "With all quests"
   # was: Update issue done ratios
   label_update_issue_done_ratios: "Update challenge done ratios"
+  # was: Only display statuses that are used by this tracker
+  label_display_used_statuses_only: "Only display statuses that are used by this kind"
   # was: Subtask
   label_subtask: "Milestone"
   # was: Subtasks
@@ -319,10 +359,14 @@ en:
   label_issues_visibility_own: "Challenges created by or assigned to the user"
   # was: Copy subtasks
   label_copy_subtasks: "Copy milestones"
+  # was: Completed versions
+  label_completed_versions: "Completed cycles"
   # was: Project's %{name}
   label_attribute_of_project: "Quest's %{name}"
   # was: Issue's %{name}
   label_attribute_of_issue: "Challenge's %{name}"
+  # was: Target version's %{name}
+  label_attribute_of_fixed_version: "Cycle's %{name}"
   # was: With subprojects
   label_cross_project_descendants: "With subquests"
   # was: With project tree
@@ -356,6 +400,10 @@ en:
     for_current_project: "For current quest"
   # was: Inherited from parent project
   label_inherited_from_parent_project: "Inherited from parent quest"
+  # was: Trackers description
+  label_trackers_description: "Kinds description"
+  # was: View all trackers description
+  label_open_trackers_description: "View all kinds description"
   # was: Issue statuses description
   label_issue_statuses_description: "Challenge statuses description"
   # was: View all issue statuses description
@@ -380,12 +428,18 @@ en:
   text_project_reopen_confirmation: "Are you sure you want to reopen the '%{value}' quest?"
   # was: Are you sure you want to archive the '%{value}' project?
   text_project_archive_confirmation: "Are you sure you want to archive the '%{value}' quest?"
+  # was: Select a role and a tracker to edit the workflow
+  text_workflow_edit: "Select a role and a kind to edit the workflow"
   # was: issue beginning this day
   text_tip_issue_begin_day: "challenge beginning this day"
   # was: issue ending this day
   text_tip_issue_end_day: "challenge ending this day"
   # was: issue beginning and ending this day
   text_tip_issue_begin_end_day: "challenge beginning and ending this day"
+  # was: No workflow defined for this tracker
+  text_tracker_no_workflow: "No workflow defined for this kind"
+  # was: No tracker uses this status in the workflows
+  text_status_no_workflow: "No kind uses this status in the workflows"
   # was: Referencing and fixing issues in commit messages
   text_issues_ref_in_commit_messages: "Referencing and fixing challenges in commit messages"
   # was: Issue %{id} has been reported by %{author}.
@@ -399,7 +453,7 @@ en:
   # was: For unselected projects, you will only receive notifications about things you watch or you're involved in (eg. issues you're the author or assignee).
   text_user_mail_option: "For unselected quests, you will only receive notifications about things you watch or you're involved in (eg. challenges you're the author or assignee)."
   # was: Roles, trackers, issue statuses and workflow have not been configured yet. / It is highly recommended to load the default configuration. You will be able to modify it once loaded.
-  text_no_configuration_data: "Roles, trackers, challenge statuses and workflow have not been configured yet.\nIt is highly recommended to load the default configuration. You will be able to modify it once loaded."
+  text_no_configuration_data: "Roles, kinds, challenge statuses and workflow have not been configured yet.\nIt is highly recommended to load the default configuration. You will be able to modify it once loaded."
   # was: Are you sure you want to delete the selected issue(s)?
   text_issues_destroy_confirmation: "Are you sure you want to delete the selected challenge(s)?"
   # was: This will also delete %{count} subtask(s).
@@ -416,6 +470,8 @@ en:
   text_own_membership_delete_confirmation: "You are about to remove some or all of your permissions and may no longer be able to edit this quest after that.\nAre you sure you want to continue?"
   # was: This project is closed and read-only.
   text_project_closed: "This quest is closed and read-only."
+  # was: Select tracker
+  text_select_apply_tracker: "Select kind"
   # was: Select issue status
   text_select_apply_issue_status: "Select challenge status"
   # was: Select the scopes this application may request. The application will not be allowed to do more than what is selected here. It will also always be limited by the roles and project memberships of the user who authorized it.
@@ -458,7 +514,7 @@ en:
   label_cf_checklist_blank_subject_error: "A step cannot be blank"
   label_agile_board_more_issues: "More challenges"
   error_agile_status_transition: "Can't change the challenge's status"
-  error_agile_version_transition: "Can't change the challenge's version"
+  error_agile_version_transition: "Can't change the challenge's cycle"
   label_agile_issue_id: "Challenge ID"
   label_agile_charts_issues_burndown: "Challenges burndown"
   label_agile_charts_burnup: "Challenges burnup"
@@ -467,7 +523,7 @@ en:
   label_agile_time_reports_items_limit: "Most challenges in a chart made from time entries"
   label_agile_issue_priority_colors: "Challenge priority colors"
   label_agile_coloured_issue_cards: "Coloured challenge cards"
-  label_agile_no_version_issues: "Challenges without version"
+  label_agile_no_version_issues: "Challenges without cycle"
   label_agile_no_sprint_issues: "Challenges without sprint"
   label_agile_minimize_closed: "Minimize closed challenges"
   label_agile_hide_closed_issues_data: "Hide closed challenges' data"
@@ -480,3 +536,20 @@ en:
   label_agile_sprint_sharing_hierarchy: "With quest hierarchy"
   label_agile_sprint_sharing_tree: "With quest tree"
   label_agile_sprint_sharing_system: "With all quests"
+  permission_manage_agile_verions: "Plan the cycles"
+  label_agile_version_planning: "Cycle planning"
+  label_agile_version_query_new: "New query of cycles on the board"
+  label_agile_version_my_boards: "My cycle boards"
+  label_agile_version_board_plural: "Cycle boards"
+  label_agile_version_board_edit: "Edit cycle board"
+  label_agile_version_plural: "Cycles"
+  label_agile_version_add: "Add cycle"
+  field_closed_versions: "Closed cycles"
+  label_agile_charts_trackers_cumulative_flow: "Kinds cumulative flow"
+  label_agile_tracker_colors: "Kind colors"
+  label_agile_parent_issue_tracker_id: "Parent's kind"
+  label_agile_trackers_for_sp: "Kinds for story points"
+  label_agile_mixed_trackers: "Mixed kinds"
+  field_is_for_tracker: "Kind"
+  # Redmine's own word for a version, kept where it is not a quest's (lib/daemons_words/plain_version.rb).
+  label_daemons_words_plain_version: "Version"

@@ -8,10 +8,12 @@ What CodeMusic Daemons calls things, laid over Redmine's own words.
 | issue | **challenge** | one thing inside a quest ("New issue" is "New challenge") |
 | subtask | **milestone** | how a challenge is broken down |
 | checklist item | **step** | a couple of easy things to do to reach a milestone |
+| version | **cycle** | a dated group of challenges: every version here is an FRM cycle (T-710) |
+| tracker | **kind** | which kind of challenge it is: the label only (T-710) |
 
-**The ones not named yet** (T-710): a version, and the label *Tracker* (which kind of challenge). Each has a place
-in the tool, `PICKS`, empty until the user picks a word; until then Redmine's word stays. The kinds themselves (Job,
-Bug) are data, not words, and tools find them by name: they are not changed here.
+**Cycle and kind** (T-710; the user, 2026-12-01, by multiple choice) are set in the tool's `PICKS`; a word set to
+`None` there gives the line back to Redmine. The kinds themselves (Job, Bug) are data, not words, and tools find
+them by name: they are not changed here. *Bug* is the FRM document's own word and stays.
 
 ## What changes and what does not
 

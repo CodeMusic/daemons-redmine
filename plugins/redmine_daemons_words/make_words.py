@@ -7,9 +7,11 @@ Redmine says project, issue, subtask. CodeMusic Daemons says:
     a CHALLENGE   what Redmine calls an issue ("New issue" becomes "New challenge")
     a MILESTONE   what Redmine calls a subtask: how a challenge is broken down
     a STEP        one line of a milestone's checklist (by hand, in BY_HAND: the checklist is another plugin's)
+    a CYCLE       what Redmine calls a version (T-710; the user, 2026-12-01): every version here is an FRM cycle
+    its KIND      what Redmine calls a challenge's tracker (T-710): which kind of challenge it is
 
-The ones not named yet (T-710) are in PICKS below: a VERSION's word and the word for the label TRACKER. Until the
-user picks, each is None and Redmine's word stays. The kinds themselves (Job, Bug) are data, not words: not here.
+The last two are in PICKS below; a word set to None there gives the line back to Redmine. The kinds themselves
+(Job, Bug) are data, not words: not here.
 
 Only what a person reads changes: no address, no API name, no table, no permission's own name, so every tool that
 talks to Redmine goes on working.
@@ -52,11 +54,12 @@ NOUNS = [
 NOUN = re.compile(r'\b(' + '|'.join(p for p, _ in NOUNS) + r')(s?)\b', re.I)
 ARTICLE = re.compile(r'\b(an)(\s+)(?=issues?\b)', re.I)
 
-# THE ONES NOT NAMED (T-710; the user, 2026-12-01). None until picked; a word here is laid over Redmine's like the
-# four above, and --version-word / --tracker-word try one in the report without writing it.
+# THE ONES NOT NAMED IN T-669 (T-710; the user picked both by multiple choice, 2026-12-01). A word here is laid over
+# Redmine's like the four above; None gives the line back to Redmine. --version-word / --tracker-word try another
+# word in the report without writing it.
 PICKS = {
-    'version': None,   # what a version is called: a dated group of challenges (every one here is an FRM cycle)
-    'tracker': None,   # what the label "Tracker" says: which kind of challenge it is
+    'version': 'cycle',   # a dated group of challenges: every version here is an FRM cycle (FRM/README.md), its own word
+    'tracker': 'kind',    # the label "Tracker": which kind of challenge it is; the core's design calls it a KIND too
 }
 
 # Where Redmine says "version" and does not mean a version of a quest: a plugin's, a wiki page's, a repository

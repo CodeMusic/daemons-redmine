@@ -22,6 +22,7 @@ themes/    one folder per theme; CodeMusic-Daemons/build.sh lays ours over RE-cl
 | Ticket | What |
 |---|---|
 | T-669 | THE WORDS: quest, challenge, milestone, step -- `plugins/redmine_daemons_words` (DRAFT) |
+| T-710 | THE WORDS, the ones not named: a version is a cycle, and the label Tracker says kind -- the same plugin (DRAFT) |
 | T-671 | PEOPLE: a user is a person or an AI agent, and its picture is its daemon or a picture of its own -- `plugins/redmine_daemons_people` (DRAFT) |
 
 ## Planned
