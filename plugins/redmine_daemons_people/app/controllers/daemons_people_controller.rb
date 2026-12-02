@@ -7,6 +7,7 @@ class DaemonsPeopleController < ApplicationController
 
   before_action :find_person, only: [:picture, :upload, :remove]
   before_action :may_change, only: [:upload, :remove]
+  accept_api_auth :roster, :picture # reading, with a key as well as a session; changing a picture takes a session
 
   # GET /daemons_people/roster -- the daemons, grouped by type, for the picker
   def roster
@@ -30,9 +31,11 @@ class DaemonsPeopleController < ApplicationController
     send_file file, type: 'image/png', disposition: 'inline'
   end
 
-  # GET /daemons_people/pictures/<user id> -- a user's own picture
+  # GET /daemons_people/pictures/<user id> -- a user's own picture, for whoever Redmine lets see that person: a
+  # picture of a person is not the site's to hand to a stranger, so with no project public nobody signed out is
+  # sent one. A daemon's sprite (above) is anyone's.
   def picture
-    kept = DaemonsPeoplePicture.find_by(user_id: @person.id)
+    kept = @person.visible? ? DaemonsPeoplePicture.find_by(user_id: @person.id) : nil
     return render_404 unless kept
 
     response.headers['X-Content-Type-Options'] = 'nosniff'

@@ -24,6 +24,9 @@ own, `daemons_people_pictures`, and one user field, **Kind**.
   decoded and no image program runs.
 - It is kept in the database, one a user, so the nightly dump carries it. It goes when its user is deleted.
 - A person changes their own on **My account**; an admin changes anyone's on the user's form.
+- It is sent only to someone Redmine already lets see that person (a member of a project they share, an admin,
+  the person themself), signed in or with their key. Signed out, with no project public, nobody is sent one. A
+  daemon's sprite is anyone's.
 - The camera opens where the site is reached over https, or on a phone. Elsewhere there is **Choose a file**.
 
 ## The daemons
