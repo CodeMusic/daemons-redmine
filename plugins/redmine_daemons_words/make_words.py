@@ -8,8 +8,11 @@ Redmine says project, issue, subtask. CodeMusic Daemons says:
     a MILESTONE   what Redmine calls a subtask: how a challenge is broken down
     a STEP        one line of a milestone's checklist (by hand, in BY_HAND: the checklist is another plugin's)
 
-A version keeps its name in this pass. Only what a person reads changes: no address, no API name, no table, no
-permission's own name, so every tool that talks to Redmine goes on working.
+The ones not named yet (T-710) are in PICKS below: a VERSION's word and the word for the label TRACKER. Until the
+user picks, each is None and Redmine's word stays. The kinds themselves (Job, Bug) are data, not words: not here.
+
+Only what a person reads changes: no address, no API name, no table, no permission's own name, so every tool that
+talks to Redmine goes on working.
 
 This tool reads Redmine's own English text from the fork and writes, for each line that says one of those words, the
 same line in ours -- into this plugin's config/locales/, which Redmine lays over its own. Run it again after every
@@ -18,6 +21,8 @@ merge of Redmine into the fork: a new or changed line upstream then shows in the
     python3 make_words.py --redmine ~/Projects/redmine            # report; writes nothing
     python3 make_words.py --redmine ~/Projects/redmine --write    # write config/locales/en.yml and en-GB.yml
     python3 make_words.py --redmine ~/Projects/redmine --list     # every line, before and after
+    python3 make_words.py --redmine ~/Projects/redmine --list --version-word cycle --tracker-word kind
+                                                                  # try a word for one not named; never written
 
 Needs PyYAML to read; what it writes is plain YAML with each line's original above it.
 """
@@ -46,6 +51,53 @@ NOUNS = [
 ]
 NOUN = re.compile(r'\b(' + '|'.join(p for p, _ in NOUNS) + r')(s?)\b', re.I)
 ARTICLE = re.compile(r'\b(an)(\s+)(?=issues?\b)', re.I)
+
+# THE ONES NOT NAMED (T-710; the user, 2026-12-01). None until picked; a word here is laid over Redmine's like the
+# four above, and --version-word / --tracker-word try one in the report without writing it.
+PICKS = {
+    'version': None,   # what a version is called: a dated group of challenges (every one here is an FRM cycle)
+    'tracker': None,   # what the label "Tracker" says: which kind of challenge it is
+}
+
+# Where Redmine says "version" and does not mean a version of a quest: a plugin's, a wiki page's, a repository
+# program's. Left alone whatever a version is called. (One more, label_version, serves both meanings: Redmine reads
+# it for a quest's version and for the Plugins page and a wiki page's annotate. The plugin's
+# lib/daemons_words/plain_version.rb keeps Redmine's word on those two, from PLAIN_VERSION below.)
+NOT_A_QUESTS_VERSION = {'label_latest_compatible_version', 'button_rollback', 'text_scm_command_version',
+                        'label_current_version'}
+PLAIN_VERSION = 'label_daemons_words_plain_version'
+
+# Lines by hand for a picked word. {v} {V} are the word as written and capitalised, {vs} {Vs} its plural; {k} {K}
+# {ks} {Ks} the same for the label Tracker. The second group of each is the agile board's and the checklist's keys:
+# only their keys are named, each with a line of our own. The board's lines about its own free and PRO versions
+# are a product's versions and are left alone.
+PICKED_BY_HAND = {
+    'version': {
+        'field_fixed_version': '{V}',
+        'label_issue_fixed_version_updated': '{V} updated',
+        'label_attribute_of_fixed_version': "{V}'s %{name}",
+
+        'permission_manage_agile_verions': 'Plan the {vs}',     # the board's own spelling of its key
+        'label_agile_version_planning': '{V} planning',
+        'error_agile_version_transition': "Can't change the challenge's {v}",
+        'label_agile_no_version_issues': 'Challenges without {v}',
+        'label_agile_version_query_new': 'New query of {vs} on the board',
+        'label_agile_version_my_boards': 'My {v} boards',
+        'label_agile_version_board_plural': '{V} boards',
+        'label_agile_version_board_edit': 'Edit {v} board',
+        'label_agile_version_plural': '{Vs}',
+        'label_agile_version_add': 'Add {v}',
+        'field_closed_versions': 'Closed {vs}',
+    },
+    'tracker': {
+        'label_agile_charts_trackers_cumulative_flow': '{Ks} cumulative flow',
+        'label_agile_tracker_colors': '{K} colors',
+        'label_agile_parent_issue_tracker_id': "Parent's {k}",
+        'label_agile_trackers_for_sp': '{Ks} for story points',
+        'label_agile_mixed_trackers': 'Mixed {ks}',
+        'field_is_for_tracker': '{K}',
+    },
+}
 
 # Lines written by hand, by key: where the rule's answer reads badly, and the words of two other plugins, the
 # checklist and the agile board. Those two are not ours: only their keys are named here, each with a line of our
@@ -114,8 +166,35 @@ BY_HAND = {
     'label_agile_sprint_sharing_system': 'With all quests',
 }
 
-# Lines the rule would change that must stay Redmine's: none yet. A key listed here is left alone.
+# Lines the rule would change that must stay Redmine's. A key listed here is left alone.
 LEAVE = set()
+
+
+def take(picks):
+    """Lay the picked words over the rule: the nouns, the lines by hand, the lines left alone."""
+    global NOUN, VOWEL
+    letters = {'version': 'v', 'tracker': 'k'}
+    for name, word in picks.items():
+        if not word:
+            continue
+        if not re.fullmatch(r'[a-z][a-z ]*[a-z]', word):
+            sys.exit('a word is lower-case letters (and spaces): %r' % word)
+        NOUNS.append((name, word))
+        a = letters[name]
+        cap = word[:1].upper() + word[1:]
+        forms = {a: word, a.upper(): cap, a + 's': word + 's', a.upper() + 's': cap + 's'}
+        for key_, line in PICKED_BY_HAND[name].items():
+            for mark, value in forms.items():
+                line = line.replace('{%s}' % mark, value)
+            BY_HAND[key_] = line
+        if name == 'version':
+            LEAVE.update(NOT_A_QUESTS_VERSION)
+    NOUN = re.compile(r'\b(' + '|'.join(p for p, _ in NOUNS) + r')(s?)\b', re.I)
+    vowels = [w for _, w in NOUNS if w[:1] in 'aeiou']
+    VOWEL = re.compile(r'\b(a)(\s+)(?=(?:%s)s?\b)' % '|'.join(map(re.escape, vowels)), re.I) if vowels else None
+
+
+VOWEL = None
 
 
 def like(src, word):
@@ -141,7 +220,10 @@ def reword(text):
                 if re.fullmatch(pattern, m.group(1), re.I):
                     return like(m.group(1), ours) + m.group(2)
             return m.group(0)
-        out.append(NOUN.sub(swap, part))
+        part = NOUN.sub(swap, part)
+        if VOWEL:  # a picked word that begins with a vowel takes "an"
+            part = VOWEL.sub(lambda m: like(m.group(1), 'an') + m.group(2), part)
+        out.append(part)
     return ''.join(out)
 
 
@@ -182,9 +264,10 @@ def key(name):
     return name if BARE.match(name) and name.lower() not in YAML_WORDS else json.dumps(name)
 
 
-def page(lang, rev_name, changed, extra):
+def page(lang, rev_name, changed, extra, plain=None):
     lines = [
-        '# THE WORDS of CodeMusic Daemons (T-669; DRAFT). Made by make_words.py from Redmine\'s own %s.yml' % lang,
+        '# THE WORDS of CodeMusic Daemons (T-669%s; DRAFT). Made by make_words.py from Redmine\'s own %s.yml'
+        % (', T-710' if any(PICKS.values()) else '', lang),
         '# (%s): do not edit by hand -- change the tool\'s rules or its BY_HAND table and run it again.' % rev_name,
         '# Each line has Redmine\'s own above it.',
         key(lang) + ':',
@@ -202,6 +285,9 @@ def page(lang, rev_name, changed, extra):
         lines.append("  # Other plugins' keys (the checklist, the agile board), each with a line of our own.")
         for name, now in extra.items():
             lines.append('  ' + key(name) + ': ' + json.dumps(now, ensure_ascii=False))
+    if plain:
+        lines.append("  # Redmine's own word for a version, kept where it is not a quest's (lib/daemons_words/plain_version.rb).")
+        lines.append('  ' + key(PLAIN_VERSION) + ': ' + json.dumps(plain, ensure_ascii=False))
     return '\n'.join(lines) + '\n'
 
 
@@ -211,7 +297,14 @@ def main():
     ap.add_argument('--rev', default='origin/codemusic', help="the revision to read (default origin/codemusic)")
     ap.add_argument('--write', action='store_true')
     ap.add_argument('--list', action='store_true', help="print every line, before and after")
+    ap.add_argument('--version-word', help="try a word for a version in the report (the pick itself goes in PICKS)")
+    ap.add_argument('--tracker-word', help="try a word for the label Tracker in the report")
     args = ap.parse_args()
+    tried = {'version': args.version_word, 'tracker': args.tracker_word}
+    picks = {name: tried[name] or PICKS[name] for name in PICKS}
+    if args.write and picks != PICKS:
+        sys.exit('a tried word is never written: put the pick in PICKS, then --write')
+    take(picks)
 
     rev = subprocess.run(['git', '-C', os.path.expanduser(args.redmine), 'rev-parse', '--short=10', args.rev],
                          check=True, capture_output=True, text=True).stdout.strip()
@@ -222,7 +315,8 @@ def main():
         changed = ours(tree)
         top = {path[0] for path, _ in leaves(tree) if len(path) == 1}
         extra = {name: now for name, now in BY_HAND.items() if name not in top}  # another plugin's keys
-        text = page(lang, rev_name, changed, extra)
+        plain = tree.get('label_version') if picks['version'] else None
+        text = page(lang, rev_name, changed, extra, plain)
         assert yaml.safe_load(text)[lang], 'what was written does not read back'
         target = os.path.join(HERE, 'config', 'locales', lang + '.yml')
         old = open(target).read() if os.path.exists(target) else ''
@@ -240,6 +334,8 @@ def main():
             os.replace(target + '.tmp', target)
             wrote = True
             print('  wrote', os.path.relpath(target, HERE))
+    for name, word in picks.items():
+        print('%s: %s' % (name, ('%r%s' % (word, '' if PICKS[name] else ' (tried, not picked)')) if word else "not named, Redmine's word stays"))
     if not args.write:
         print('report only: nothing written')
     elif not wrote:
